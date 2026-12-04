@@ -2,17 +2,27 @@ import React from "react";
 import SkeletonBase from "./SkeletonBase";
 
 const SkeletonNavbar = ({ className = "" }) => (
-  <div
-    aria-hidden="true"
-    className={`flex h-20 w-full items-center justify-between bg-white/5 px-4 sm:px-6 lg:justify-around lg:px-0 ${className}`}
-  >
-    <SkeletonBase className="h-6 w-32 rounded-md sm:w-40" />
-    <SkeletonBase className="hidden h-12 w-[26rem] rounded-full md:block" />
-    <div className="flex items-center gap-3">
-      <SkeletonBase className="h-11 w-11 rounded-full" />
-      <SkeletonBase className="hidden h-11 w-24 rounded-full sm:block" />
+  <>
+    <div
+      aria-hidden="true"
+      className={`hidden h-screen w-[72px] shrink-0 flex-col border-r border-white/[0.08] bg-[#090b0d]/95 px-2 py-4 md:flex ${className}`}
+    >
+      <SkeletonBase className="mx-auto h-9 w-9 rounded-xl" />
+      <div className="mt-8 space-y-3">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <SkeletonBase key={index} className="mx-auto h-10 w-10 rounded-xl" />
+        ))}
+      </div>
     </div>
-  </div>
+    <div
+      aria-hidden="true"
+      className={`flex h-16 w-full items-center justify-between border-b border-white/10 bg-color-bg/95 px-4 md:hidden ${className}`}
+    >
+      <SkeletonBase className="h-10 w-10 rounded-full" />
+      <SkeletonBase className="h-5 w-28 rounded-md" />
+      <SkeletonBase className="h-10 w-10 rounded-full" />
+    </div>
+  </>
 );
 
 export default SkeletonNavbar;

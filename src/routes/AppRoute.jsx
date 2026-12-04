@@ -8,19 +8,22 @@ import SeriesPage from "../pages/SeriesPage";
 import SeriesDetailsPage from "../pages/SeriesDetailsPage";
 import KidsPage from "../pages/KidsPage";
 import SeeAllPage from "../pages/SeeAllPage";
+
 const AppRoute = () => {
   return (
     <>
       <NavBar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/movie/:id" element={<DetailsPage />} />
-        <Route path="/movie" element={<MoviesPage />} />
-        <Route path="/series/:id" element={<SeriesDetailsPage />} />
-        <Route path="/series" element={<SeriesPage />} />
-        <Route path="/kids" element={<KidsPage />} />
-        <Route path="/seeall/:id" element={<SeeAllPage />} />
-      </Routes>
+      <div id="main-content" className="min-h-screen pt-16 md:pl-[72px] md:pt-0">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/movie/:id" element={<DetailsPage />} />
+          <Route path="/movie" element={<MoviesPage />} />
+          <Route path="/series/:id" element={<SeriesDetailsPage />} />
+          <Route path="/series" element={<SeriesPage />} />
+          <Route path="/kids" element={<KidsPage />} />
+          <Route path="/seeall/:id" element={<SeeAllPage />} />
+        </Routes>
+      </div>
     </>
   );
 };

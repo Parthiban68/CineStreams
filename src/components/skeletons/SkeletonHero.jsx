@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import SkeletonBase from "./SkeletonBase";
 import SkeletonButton from "./SkeletonButton";
 import SkeletonText from "./SkeletonText";
@@ -37,3 +37,4 @@ const SkeletonHero = ({
 );
 
 export default SkeletonHero;
+

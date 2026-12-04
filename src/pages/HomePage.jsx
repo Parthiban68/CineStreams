@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { useNavigate } from "react-router-dom";
 import ContentState from "../components/common/ContentState";
 import HomeFooter from "../features/home/components/HomeFooter";
@@ -16,7 +16,7 @@ const HomeStateScreen = ({
   actionLabel,
   onAction,
 }) => (
-  <div className="flex min-h-screen items-center justify-center bg-color-bg px-5 pt-24 text-white">
+  <div className="flex min-h-screen items-center justify-center bg-color-bg px-5 pt-8 text-white md:pt-12">
     <div className="w-full max-w-md">
       <ContentState
         variant={variant}
@@ -99,7 +99,7 @@ const HomePage = () => {
 
       <main
         className={`mx-auto w-full max-w-[1600px] px-5 pb-24 sm:px-8 lg:px-14 ${
-          hero ? "pt-10 sm:pt-12 lg:pt-14" : "pt-28"
+          hero ? "pt-6 sm:pt-8 lg:pt-10" : "pt-12 md:pt-16"
         }`}
       >
         {sections?.length > 0 && (
@@ -122,3 +122,4 @@ const HomePage = () => {
 };
 
 export default HomePage;
+

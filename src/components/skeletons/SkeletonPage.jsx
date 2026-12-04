@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import SkeletonCarousel from "./SkeletonCarousel";
 import SkeletonHero from "./SkeletonHero";
 import SkeletonMovieGrid from "./SkeletonMovieGrid";
@@ -22,7 +22,7 @@ const SkeletonPage = ({
       {showHero ? (
         <SkeletonHero />
       ) : (
-        <div className="h-20 sm:h-24" aria-hidden="true" />
+        <div className="h-8 md:h-12" aria-hidden="true" />
       )}
 
       <div className="mx-auto w-full max-w-[1600px] space-y-12 px-4 py-10 sm:space-y-14 sm:px-6 md:px-8 lg:px-12">
@@ -37,3 +37,4 @@ const SkeletonPage = ({
 );
 
 export default SkeletonPage;
+

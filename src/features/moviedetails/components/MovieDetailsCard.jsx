@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { useParams } from "react-router-dom";
 import useMovieDetails from "../hooks/useMovieDetails";
 import {
@@ -26,7 +26,7 @@ const MovieDetailsSkeleton = () => (
     role="status"
     aria-busy="true"
     aria-label="Loading movie details"
-    className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-24 sm:px-8 lg:px-14"
+    className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-8 sm:px-8 lg:px-14 md:pt-12"
   >
     <div
       aria-hidden="true"
@@ -63,7 +63,7 @@ const MovieDetailsCard = () => {
 
   if (error) {
     return (
-      <div className="px-4 pt-28 sm:px-8 lg:px-14">
+      <div className="px-4 pt-12 sm:px-8 lg:px-14 md:pt-16">
         <ContentState
           variant="error"
           title="Movie details are unavailable"
@@ -75,7 +75,7 @@ const MovieDetailsCard = () => {
 
   if (!list) {
     return (
-      <div className="px-4 pt-28 sm:px-8 lg:px-14">
+      <div className="px-4 pt-12 sm:px-8 lg:px-14 md:pt-16">
         <ContentState
           title="Movie not found"
           message="This movie may no longer be available."
@@ -201,3 +201,4 @@ const MovieDetailsCard = () => {
 };
 
 export default MovieDetailsCard;
+

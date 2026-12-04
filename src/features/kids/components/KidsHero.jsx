@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { NavLink } from "react-router-dom";
 import {
   IoInformationCircleOutline,
@@ -65,7 +65,7 @@ const KidsHero = ({ movie }) => {
       <div className="absolute inset-0 bg-gradient-to-t from-color-bg via-color-bg/35 to-transparent" />
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 to-transparent" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-14 pt-32 sm:px-8 sm:pb-16 md:pb-20 lg:px-14 lg:pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-14 pt-16 sm:px-8 sm:pb-16 md:pt-20 md:pb-20 lg:px-14 lg:pb-24">
         <div className="max-w-3xl">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-kids-accent/30 bg-kids-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-kids-accent backdrop-blur-sm">
@@ -92,7 +92,7 @@ const KidsHero = ({ movie }) => {
             {genres.length > 0 && (
               <>
                 <span className="h-1 w-1 rounded-full bg-white/30" />
-                <span>{genres.join(" • ")}</span>
+                <span>{genres.join(" â€¢ ")}</span>
               </>
             )}
           </div>
@@ -127,3 +127,4 @@ const KidsHero = ({ movie }) => {
 };
 
 export default KidsHero;
+

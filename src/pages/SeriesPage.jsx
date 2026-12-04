@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import ContentState from "../components/common/ContentState";
 import SeriesGenreBrowser from "../features/series/components/SeriesGenreBrowser";
 import SeriesHero from "../features/series/components/SeriesHero";
@@ -13,7 +13,7 @@ const SeriesStateScreen = ({
   actionLabel,
   onAction,
 }) => (
-  <div className="flex min-h-screen items-center justify-center bg-color-bg px-5 pt-24 text-white">
+  <div className="flex min-h-screen items-center justify-center bg-color-bg px-5 pt-8 text-white md:pt-12">
     <div className="w-full max-w-md">
       <ContentState
         variant={variant}
@@ -97,3 +97,4 @@ const SeriesPage = () => {
 };
 
 export default SeriesPage;
+

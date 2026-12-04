@@ -1,4 +1,4 @@
-import React, {
+﻿import React, {
   useCallback,
   useEffect,
   useMemo,
@@ -183,7 +183,7 @@ const HeroSelector = ({
                     {title}
                   </span>
                   <span className="mt-0.5 block text-[10px] text-white/35">
-                    {year || "—"} · {isSeries ? "Series" : "Film"}
+                    {year || "â€”"} Â· {isSeries ? "Series" : "Film"}
                   </span>
                 </span>
               )}
@@ -479,7 +479,7 @@ const HomeHero = ({ items = [], onExplore, onViewDetails }) => {
         {pad(activeIndex + 1)}
       </span>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-end px-5 pb-8 pt-32 sm:px-8 sm:pb-10 lg:px-14 lg:pb-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-end px-5 pb-8 pt-16 sm:px-8 sm:pb-10 md:pt-20 lg:px-14 lg:pb-12">
         <div className="flex w-full items-end justify-between gap-10">
           <div
             key={displayedIndex}
@@ -518,7 +518,7 @@ const HomeHero = ({ items = [], onExplore, onViewDetails }) => {
                 <>
                   <span className="h-1 w-1 rounded-full bg-white/30" />
                   <span className="text-white/60">
-                    {genres.join(" · ")}
+                    {genres.join(" Â· ")}
                   </span>
                 </>
               )}
@@ -588,3 +588,4 @@ const HomeHero = ({ items = [], onExplore, onViewDetails }) => {
 };
 
 export default HomeHero;
+

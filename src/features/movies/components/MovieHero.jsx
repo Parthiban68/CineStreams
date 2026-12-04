@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { IoMdArrowDropleft, IoMdArrowDropright } from "react-icons/io";
 import useMoviesHero from "../hooks/useMoviesHero";
 import {
@@ -99,7 +99,7 @@ const MovieHero = () => {
 
   if (error) {
     return (
-      <div className="px-4 pt-28 sm:px-8 lg:px-14">
+      <div className="px-4 pt-8 sm:px-8 lg:px-14 md:pt-12 md:pt-28">
         <ContentState
           variant="error"
           title="Featured movies are unavailable"
@@ -111,7 +111,7 @@ const MovieHero = () => {
 
   if (!list || list.length === 0) {
     return (
-      <div className="px-4 pt-28 sm:px-8 lg:px-14">
+      <div className="px-4 pt-8 sm:px-8 lg:px-14 md:pt-12 md:pt-28">
         <ContentState
           title="Nothing featured right now"
           message="Check back soon for new featured movies."
@@ -297,3 +297,5 @@ const MovieHero = () => {
 };
 
 export default MovieHero;
+
+

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import { IoPlay } from "react-icons/io5";
 import { NavLink, useParams } from "react-router-dom";
 import useSeeAllMovies from "../hooks/useSeeAllMovies";
@@ -25,7 +25,7 @@ const SeeAllMovieCards = () => {
         role="status"
         aria-busy="true"
         aria-label="Loading movies"
-        className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-24 sm:px-6 lg:px-10"
+        className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-10 md:pt-12"
       >
         <div aria-hidden="true">
           <SkeletonBase className="h-9 w-48 rounded-xl" />
@@ -38,7 +38,7 @@ const SeeAllMovieCards = () => {
 
   if (error) {
     return (
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-24 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-10 md:pt-12">
         <ContentState
           variant="error"
           title="Movies are unavailable"
@@ -50,7 +50,7 @@ const SeeAllMovieCards = () => {
 
   if (!list || list.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-24 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-10 md:pt-12">
         <ContentState
           title="No movies found"
           message="There are no movies in this collection right now."
@@ -82,7 +82,7 @@ const SeeAllMovieCards = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-24 sm:px-6 lg:px-10">
+    <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-10 md:pt-12">
       <header className="mb-8">
         <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
           Browse Movies
@@ -187,3 +187,4 @@ const SeeAllMovieCards = () => {
 };
 
 export default SeeAllMovieCards;
+

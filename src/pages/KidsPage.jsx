@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   IoAlertCircleOutline,
   IoCompassOutline,
@@ -33,7 +33,7 @@ const KidsStateScreen = ({
 }) => (
   <div
     role={isError ? "alert" : undefined}
-    className="relative flex min-h-screen items-center justify-center overflow-hidden bg-color-bg px-5 pt-24 text-white"
+    className="relative flex min-h-screen items-center justify-center overflow-hidden bg-color-bg px-5 pt-8 text-white md:pt-12"
   >
     <BackgroundAccents />
     <div className="relative z-10 mx-auto max-w-md text-center">
@@ -124,3 +124,4 @@ const KidsPage = () => {
 };
 
 export default KidsPage;
+

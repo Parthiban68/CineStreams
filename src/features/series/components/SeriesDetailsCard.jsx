@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   IoAlbumsOutline,
@@ -32,7 +32,7 @@ const DetailStat = ({ label, value }) => (
     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">
       {label}
     </p>
-    <p className="mt-1 text-sm font-semibold text-white/85">{value || "—"}</p>
+    <p className="mt-1 text-sm font-semibold text-white/85">{value || "â€”"}</p>
   </div>
 );
 
@@ -41,7 +41,7 @@ const SeriesDetailsSkeleton = () => (
     role="status"
     aria-busy="true"
     aria-label="Loading series details"
-    className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-24 sm:px-8 lg:px-14"
+    className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-8 sm:px-8 lg:px-14 md:pt-12"
   >
     <div className="mx-auto w-full max-w-[1600px]">
       <SkeletonBase className="h-4 w-32 rounded-full" />
@@ -80,7 +80,7 @@ const SeriesDetailsCard = () => {
 
   if (error) {
     return (
-      <div className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-28 sm:px-8 lg:px-14">
+      <div className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-12 sm:px-8 lg:px-14 md:pt-16">
         <div className="mx-auto w-full max-w-xl">
           <ContentState
             variant="error"
@@ -103,7 +103,7 @@ const SeriesDetailsCard = () => {
 
   if (!data) {
     return (
-      <div className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-28 sm:px-8 lg:px-14">
+      <div className="min-h-[100svh] bg-color-bg px-4 pb-12 pt-12 sm:px-8 lg:px-14 md:pt-16">
         <div className="mx-auto w-full max-w-xl">
           <ContentState
             title="Series not found"
@@ -155,7 +155,7 @@ const SeriesDetailsCard = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-16 pt-24 sm:px-8 lg:px-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-16 pt-8 sm:px-8 lg:px-14 md:pt-12">
         <Link
           to="/series"
           className="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary"
@@ -276,3 +276,4 @@ const SeriesDetailsCard = () => {
 };
 
 export default SeriesDetailsCard;
+
