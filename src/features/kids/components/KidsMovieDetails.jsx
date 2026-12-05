@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   IoArrowBack,
   IoCalendarOutline,
+  IoClose,
   IoFilmOutline,
   IoLanguageOutline,
   IoPlay,
@@ -123,6 +124,27 @@ const KidsDetailsState = ({ title, message, isError = false }) => (
 const KidsMovieDetails = () => {
   const { id } = useParams();
   const { list, loading, error } = useMovieDetails(id);
+  const [trailerOpen, setTrailerOpen] = useState(false);
+
+  useEffect(() => {
+    if (!trailerOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setTrailerOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [trailerOpen]);
 
   if (loading) {
     return <KidsDetailsSkeleton />;
@@ -160,9 +182,6 @@ const KidsMovieDetails = () => {
     (member) => member.job === "Director"
   );
   const trailer = getTrailer(list.videos);
-  const trailerUrl = trailer
-    ? `https://www.youtube.com/watch?v=${trailer.key}`
-    : null;
 
   const facts = [
     {
@@ -226,10 +245,10 @@ const KidsMovieDetails = () => {
             Back to Kids
           </Link>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-kids-sun/30 bg-kids-sun/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-kids-sun backdrop-blur-sm">
+          {/* <span className="inline-flex items-center gap-2 rounded-full border border-kids-sun/30 bg-kids-sun/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-kids-sun backdrop-blur-sm">
             <IoSparkles size={13} />
             Kids pick
-          </span>
+          </span> */}
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[24rem_minmax(0,1fr)] xl:gap-16">
@@ -293,7 +312,7 @@ const KidsMovieDetails = () => {
                   {list.runtime} min
                 </span>
               ) : null}
-              <span className="rounded-full border border-kids-mint/25 bg-kids-mint/10 px-3 py-1 text-kids-mint">
+              <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1">
                 All ages
               </span>
             </div>
@@ -306,10 +325,7 @@ const KidsMovieDetails = () => {
               <div className="mt-6 flex flex-wrap gap-2">
                 {genres.map((genre, index) => {
                   const colors = [
-                    "border-kids-accent/25 bg-kids-accent/10 text-kids-accent",
-                    "border-kids-sky/25 bg-kids-sky/10 text-kids-sky",
-                    "border-kids-violet/25 bg-kids-violet/10 text-kids-violet",
-                    "border-kids-mint/25 bg-kids-mint/10 text-kids-mint",
+                    "border-white/10 bg-white/[0.06]",
                   ];
 
                   return (
@@ -327,16 +343,15 @@ const KidsMovieDetails = () => {
             )}
 
             <div className="mt-7 flex flex-wrap gap-3">
-              {trailerUrl && (
-                <a
-                  href={trailerUrl}
-                  target="_blank"
-                  rel="noreferrer"
+              {trailer && (
+                <button
+                  type="button"
+                  onClick={() => setTrailerOpen(true)}
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-color-bg transition duration-200 hover:bg-kids-sun focus:outline-none focus-visible:ring-2 focus-visible:ring-kids-sun focus-visible:ring-offset-2 focus-visible:ring-offset-color-bg"
                 >
                   <IoPlay size={15} />
                   Watch trailer
-                </a>
+                </button>
               )}
               <Link
                 to="/kids"
@@ -412,6 +427,52 @@ const KidsMovieDetails = () => {
           </section>
         )}
       </div>
+
+      {trailerOpen && trailer && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${title} trailer`}
+          onClick={() => setTrailerOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-color-bg shadow-2xl shadow-black/70"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-color-bg px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-kids-sun/70">
+                  Official trailer
+                </p>
+                <h2 className="mt-0.5 truncate text-sm font-bold text-white sm:text-base">
+                  {title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setTrailerOpen(false)}
+                aria-label="Close trailer"
+                autoFocus
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white/70 transition duration-200 hover:border-white/25 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-kids-sun"
+              >
+                <IoClose size={20} />
+              </button>
+            </div>
+
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${trailer.key}?autoplay=1&rel=0`}
+                title={`${title} trailer`}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
