@@ -113,7 +113,7 @@ const KidsHero = ({ movie }) => {
               Explore
             </button>
             <NavLink
-              to={`/movie/${movie.id}`}
+              to={`/kids/${movie.id}`}
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm transition duration-200 hover:border-white/35 hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-color-bg"
             >
               <IoInformationCircleOutline size={18} />

@@ -21,8 +21,8 @@ const KidsMovieCard = ({ movie }) => {
 
   return (
     <NavLink
-      to={`/movie/${id}`}
-      aria-label={`View film details for ${displayTitle}`}
+      to={`/kids/${id}`}
+      aria-label={`View kids details for ${displayTitle}`}
       className="group/card block w-[9.75rem] shrink-0 snap-start focus:outline-none sm:w-40 md:w-44 lg:w-48 2xl:w-52"
     >
       <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.06] transition duration-200 group-hover/card:ring-white/20 group-focus-visible/card:ring-kids-accent">

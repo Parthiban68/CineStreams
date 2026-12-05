@@ -7,6 +7,7 @@ import MoviesPage from "../pages/MoviesPage";
 import SeriesPage from "../pages/SeriesPage";
 import SeriesDetailsPage from "../pages/SeriesDetailsPage";
 import KidsPage from "../pages/KidsPage";
+import KidsDetailsPage from "../pages/KidsDetailsPage";
 import SeeAllPage from "../pages/SeeAllPage";
 
 const AppRoute = () => {
@@ -20,6 +21,7 @@ const AppRoute = () => {
           <Route path="/movie" element={<MoviesPage />} />
           <Route path="/series/:id" element={<SeriesDetailsPage />} />
           <Route path="/series" element={<SeriesPage />} />
+          <Route path="/kids/:id" element={<KidsDetailsPage />} />
           <Route path="/kids" element={<KidsPage />} />
           <Route path="/seeall/:id" element={<SeeAllPage />} />
         </Routes>
