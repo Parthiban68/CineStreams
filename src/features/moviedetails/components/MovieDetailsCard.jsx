@@ -107,7 +107,7 @@ const MovieDetailsCard = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col items-center justify-center gap-8 px-4 pb-12 pt-24 sm:px-8 lg:flex-row lg:items-center lg:gap-12 lg:px-14">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col items-center justify-start gap-8 px-4 pb-12 pt-24 sm:px-8 lg:flex-row lg:items-center lg:gap-12 lg:px-14">
         <div className="w-48 shrink-0 sm:w-56 md:w-64 lg:w-[20rem] xl:w-[22rem]">
           <img
             src={
