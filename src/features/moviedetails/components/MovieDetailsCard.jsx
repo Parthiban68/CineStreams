@@ -1,5 +1,6 @@
-﻿import React from "react";
+﻿import React, { useState } from "react";
 import { useParams } from "react-router-dom";
+import { IoPlay } from "react-icons/io5";
 import useMovieDetails from "../hooks/useMovieDetails";
 import {
   SkeletonBase,
@@ -7,6 +8,8 @@ import {
   SkeletonText,
 } from "../../../components/skeletons";
 import ContentState from "../../../components/common/ContentState";
+import TrailerModal from "../../../components/common/TrailerModal";
+import { getTrailer } from "../../../utils/trailer";
 
 const formatReleaseDate = (releaseDate) => {
   if (!releaseDate) return "Release date unavailable";
@@ -56,6 +59,7 @@ const MovieDetailsSkeleton = () => (
 const MovieDetailsCard = () => {
   const { id } = useParams();
   const { list, loading, error } = useMovieDetails(id);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   if (loading) {
     return <MovieDetailsSkeleton />;
@@ -85,6 +89,7 @@ const MovieDetailsCard = () => {
   }
 
   const genres = list.genres || [];
+  const trailer = getTrailer(list.videos);
   const rating =
     typeof list.vote_average === "number"
       ? list.vote_average.toFixed(1)
@@ -170,22 +175,16 @@ const MovieDetailsCard = () => {
           )}
 
           <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-md transition duration-200 hover:bg-white/90 sm:text-base"
-            >
-              <svg
-                width="18"
-                height="18"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                className="text-black"
-                aria-hidden="true"
+            {trailer && (
+              <button
+                type="button"
+                onClick={() => setTrailerOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-color-bg shadow-md transition duration-200 hover:bg-color-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary focus-visible:ring-offset-2 focus-visible:ring-offset-color-bg sm:text-base"
               >
-                <polygon points="5,4 15,10 5,16" />
-              </svg>
-              Watch Now
-            </button>
+                <IoPlay size={16} />
+                Watch trailer
+              </button>
+            )}
 
             <button
               type="button"
@@ -196,6 +195,15 @@ const MovieDetailsCard = () => {
           </div>
         </div>
       </div>
+
+      <TrailerModal
+        open={trailerOpen}
+        trailer={trailer}
+        title={list.original_title || list.title}
+        onClose={() => setTrailerOpen(false)}
+        accentClassName="text-color-primary/80"
+        focusRingClassName="focus-visible:ring-color-primary"
+      />
     </div>
   );
 };

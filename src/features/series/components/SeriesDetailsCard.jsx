@@ -1,9 +1,10 @@
-﻿import React from "react";
+﻿import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   IoAlbumsOutline,
   IoArrowBack,
   IoCalendarOutline,
+  IoPlay,
   IoStar,
 } from "react-icons/io5";
 import ContentState from "../../../components/common/ContentState";
@@ -11,6 +12,8 @@ import {
   SkeletonBase,
   SkeletonText,
 } from "../../../components/skeletons";
+import TrailerModal from "../../../components/common/TrailerModal";
+import { getTrailer } from "../../../utils/trailer";
 import useSeriesDetails from "../hooks/useSeriesDetails";
 import { TV_GENRE_MAP } from "../seriesGenres";
 
@@ -73,6 +76,7 @@ const SeriesDetailsCard = () => {
   const { data, loading, error, refetch } = useSeriesDetails({
     seriesId: id,
   });
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   if (loading) {
     return <SeriesDetailsSkeleton />;
@@ -137,6 +141,7 @@ const SeriesDetailsCard = () => {
   const seasons = (data.seasons || []).filter(
     (season) => season.season_number > 0
   );
+  const trailer = getTrailer(data.videos);
 
   return (
     <div className="relative min-h-[100svh] overflow-hidden bg-black">
@@ -227,6 +232,17 @@ const SeriesDetailsCard = () => {
               {data.overview || "No overview available for this series."}
             </p>
 
+            {trailer && (
+              <button
+                type="button"
+                onClick={() => setTrailerOpen(true)}
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-color-bg shadow-md transition duration-200 hover:bg-color-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary focus-visible:ring-offset-2 focus-visible:ring-offset-color-bg sm:text-base"
+              >
+                <IoPlay size={16} />
+                Watch trailer
+              </button>
+            )}
+
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <DetailStat label="Seasons" value={data.number_of_seasons} />
               <DetailStat label="Episodes" value={data.number_of_episodes} />
@@ -271,6 +287,15 @@ const SeriesDetailsCard = () => {
           </div>
         </div>
       </div>
+
+      <TrailerModal
+        open={trailerOpen}
+        trailer={trailer}
+        title={title}
+        onClose={() => setTrailerOpen(false)}
+        accentClassName="text-color-primary/80"
+        focusRingClassName="focus-visible:ring-color-primary"
+      />
     </div>
   );
 };

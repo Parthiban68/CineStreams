@@ -62,7 +62,9 @@ export const getSeriesDetails = (seriesId) => {
   }
 
   const request = apiClient
-    .get(`tv/${seriesId}`)
+    .get(`tv/${seriesId}`, {
+      params: { append_to_response: "videos" },
+    })
     .then((response) => response.data)
     .catch((error) => {
       detailsCache.delete(seriesId);
