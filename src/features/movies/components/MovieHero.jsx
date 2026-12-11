@@ -1,5 +1,7 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
+import { NavLink } from "react-router-dom";
 import { IoMdArrowDropleft, IoMdArrowDropright } from "react-icons/io";
+import { IoPlay } from "react-icons/io5";
 import useMoviesHero from "../hooks/useMoviesHero";
 import {
   SkeletonHero,
@@ -206,29 +208,13 @@ const MovieHero = () => {
           </div>
 
           <div className="mb-7 flex flex-wrap gap-3">
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-md transition duration-200 hover:bg-white/90 sm:text-base"
+            <NavLink
+              to={`/movie/${selectedMovie.id}`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-md transition duration-200 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary focus-visible:ring-offset-2 focus-visible:ring-offset-color-bg sm:text-base"
             >
-              <svg
-                width="18"
-                height="18"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                className="text-black"
-                aria-hidden="true"
-              >
-                <polygon points="5,4 15,10 5,16" />
-              </svg>
-              Watch Now
-            </button>
-
-            <button
-              type="button"
-              className="rounded-full border border-white/40 bg-black/40 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-black/60 sm:text-base"
-            >
-              + Watchlist
-            </button>
+              <IoPlay size={16} />
+              View Details
+            </NavLink>
           </div>
         </div>
 

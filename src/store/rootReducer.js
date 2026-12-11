@@ -7,6 +7,7 @@ import actionMovieInHome from "./slices/actionMovieInHomeSlice";
 import seeAllMoviesSlice from "./slices/seeAllMoviesSlice";
 import kidsMovies from "./slices/kidsMoviesSlice";
 import seriesPage from "./slices/seriesPageSlice";
+import moviesPage from "./slices/moviesPageSlice";
 import homePage from "./slices/homePageSlice";
 
 const rootReducer = combineReducers({
@@ -18,6 +19,7 @@ const rootReducer = combineReducers({
   seeAllMoviesSlice: seeAllMoviesSlice,
   kidsMovies: kidsMovies,
   seriesPage: seriesPage,
+  moviesPage: moviesPage,
   homePage: homePage,
 });
 
