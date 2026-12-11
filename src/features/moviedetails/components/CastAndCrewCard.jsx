@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { IoClose, IoPeopleOutline } from "react-icons/io5";
 import {
   SkeletonAvatar,
   SkeletonBase,
   SkeletonText,
 } from "../../../components/skeletons";
 
-const FALLBACK_AVATAR =
-  "https://via.placeholder.com/160x160?text=Cast";
+const FALLBACK_AVATAR = "https://via.placeholder.com/160x160?text=Cast";
 
 const formatReleaseDate = (releaseDate) => {
   if (!releaseDate) return "Not available";
@@ -23,9 +23,11 @@ const formatReleaseDate = (releaseDate) => {
 };
 
 const InfoRow = ({ label, children }) => (
-  <div className="flex gap-2">
-    <span className="w-24 shrink-0 font-semibold text-white">{label}:</span>
-    <span className="min-w-0 text-white/75">{children}</span>
+  <div className="flex gap-3 border-b border-white/[0.06] py-3 last:border-b-0">
+    <span className="w-28 shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-white/35">
+      {label}
+    </span>
+    <span className="min-w-0 text-sm leading-6 text-white/75">{children}</span>
   </div>
 );
 
@@ -34,22 +36,19 @@ const CastSectionSkeleton = () => (
     role="status"
     aria-busy="true"
     aria-label="Loading cast and crew"
-    className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 md:px-8 lg:px-12"
+    className="mx-auto w-full max-w-[1600px] px-5 pb-16 sm:px-8 lg:px-14"
   >
-    <div
-      aria-hidden="true"
-      className="flex flex-col gap-8 md:flex-row md:gap-10"
-    >
-      <SkeletonBase className="mx-auto aspect-[2/3] w-48 shrink-0 rounded-2xl sm:w-56 md:mx-0 md:w-72" />
-      <div className="flex-1 space-y-5">
-        <SkeletonBase className="h-9 w-2/3 rounded-xl" />
-        <SkeletonText lines={3} lineClassName="h-3.5" />
-        <div className="flex gap-4 overflow-hidden pt-3">
+    <div aria-hidden="true" className="grid gap-8 border-t border-white/[0.08] pt-10 lg:grid-cols-[1.1fr_1fr]">
+      <div className="space-y-4">
+        <SkeletonBase className="h-4 w-24 rounded-full" />
+        <SkeletonText lines={4} lineClassName="h-3.5" />
+        <SkeletonBase className="h-36 rounded-2xl" />
+      </div>
+      <div className="space-y-4">
+        <SkeletonBase className="h-4 w-20 rounded-full" />
+        <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 5 }).map((_, index) => (
-            <div
-              key={index}
-              className="flex w-24 shrink-0 flex-col items-center gap-2"
-            >
+            <div key={index} className="flex w-24 shrink-0 flex-col items-center gap-2">
               <SkeletonAvatar className="h-24 w-24" />
               <SkeletonBase className="h-2.5 w-20 rounded-full" />
               <SkeletonBase className="h-2.5 w-16 rounded-full" />
@@ -62,128 +61,98 @@ const CastSectionSkeleton = () => (
 );
 
 const CastAndCrewCard = () => {
-  const { list, loading, error } = useSelector(
-    (state) => state.movieDetailsById
-  );
-
+  const { list, loading, error } = useSelector((state) => state.movieDetailsById);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const toggleDrawer = () => {
-    setDrawerOpen((isOpen) => !isOpen);
-  };
-
   useEffect(() => {
-    if (drawerOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!drawerOpen) return undefined;
 
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [drawerOpen]);
-
-  useEffect(() => {
-    if (!drawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setDrawerOpen(false);
-      }
+      if (event.key === "Escape") setDrawerOpen(false);
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [drawerOpen]);
 
-  if (loading) {
-    return <CastSectionSkeleton />;
-  }
-
-  if (error || !list) {
-    return null;
-  }
+  if (loading) return <CastSectionSkeleton />;
+  if (error || !list) return null;
 
   const cast = list.credits?.cast || [];
   const genres = list.genres || [];
   const countries = list.production_countries || [];
   const rating =
-    typeof list.vote_average === "number"
-      ? list.vote_average.toFixed(1)
-      : "Not available";
+    typeof list.vote_average === "number" ? list.vote_average.toFixed(1) : "Not available";
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-8 bg-color-bg px-4 py-12 text-white sm:px-6 md:flex-row md:gap-10 md:px-8 lg:px-12">
-      <div className="mx-auto w-full max-w-xs shrink-0 md:mx-0 md:w-72 lg:w-80">
-        <img
-          src={
-            list.poster_path
-              ? `https://image.tmdb.org/t/p/original${list.poster_path}`
-              : "https://via.placeholder.com/500x750?text=No+Image"
-          }
-          alt={list.original_title || list.title || "Movie poster"}
-          className="aspect-[2/3] w-full rounded-2xl object-cover shadow-xl"
-        />
-      </div>
-
-      <div className="flex min-w-0 flex-1 flex-col gap-6">
-        <h2 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
-          {list.original_title || list.title}
-        </h2>
-
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+    <div className="bg-color-bg font-montserrat text-white">
+      <div className="mx-auto w-full max-w-[1600px] px-5 pb-16 sm:px-8 lg:px-14">
+        <div className="grid gap-8 border-t border-white/[0.08] pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="min-w-0">
-            <h4 className="mb-2 text-sm font-semibold tracking-wide text-gray-300">
-              STORYLINE
-            </h4>
-            <p className="mb-5 text-sm leading-6 text-gray-200 sm:text-base">
+            <div className="mb-4 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-color-primary" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                Storyline
+              </p>
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              About the film
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
               {list.overview || "No overview available for this movie."}
             </p>
 
-            <div className="space-y-2 text-sm leading-6 text-gray-300 sm:text-[15px]">
+            <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-1 sm:px-5">
               <InfoRow label="Rating">{rating}</InfoRow>
-              <InfoRow label="Release date">
-                {formatReleaseDate(list.release_date)}
-              </InfoRow>
+              <InfoRow label="Release date">{formatReleaseDate(list.release_date)}</InfoRow>
               {genres.length > 0 && (
-                <InfoRow label="Genres">
-                  {genres.map((genre) => genre.name).join(", ")}
-                </InfoRow>
+                <InfoRow label="Genres">{genres.map((genre) => genre.name).join(", ")}</InfoRow>
               )}
               {countries.length > 0 && (
                 <InfoRow label="Countries">
                   {countries.map((country) => country.name).join(", ")}
                 </InfoRow>
               )}
-              {list.runtime ? (
-                <InfoRow label="Duration">{list.runtime} mins</InfoRow>
-              ) : null}
+              {list.runtime ? <InfoRow label="Duration">{list.runtime} mins</InfoRow> : null}
             </div>
           </div>
 
           <div className="min-w-0">
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <h4 className="text-xl font-semibold text-gray-300 sm:text-2xl">
-                Cast
-              </h4>
-              {cast.length > 0 && (
-                <button
-                  type="button"
-                  onClick={toggleDrawer}
-                  className="shrink-0 text-sm font-semibold text-color-primary hover:underline sm:text-base"
-                >
-                  See all
-                </button>
-              )}
+            <div className="mb-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-color-primary/70">
+                  Cast &amp; crew
+                </p>
+                <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+                  The cast
+                </h2>
+              </div>
+              <div className="flex items-center gap-3">
+                <IoPeopleOutline className="text-white/20" size={24} />
+                {cast.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(true)}
+                    className="text-sm font-semibold text-color-primary transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary"
+                  >
+                    See all
+                  </button>
+                )}
+              </div>
             </div>
 
             {cast.length > 0 ? (
-              <ul className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:gap-5 sm:px-0">
-                {cast.slice(0, 5).map((actor, index) => (
+              <ul className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-2 scrollbar-hide sm:mx-0 sm:px-0">
+                {cast.slice(0, 8).map((actor, index) => (
                   <li
                     key={`${actor.id}-${index}`}
-                    className="flex w-24 shrink-0 flex-col items-center sm:w-28"
+                    className="flex w-24 shrink-0 flex-col items-center text-center sm:w-28"
                   >
                     <img
                       src={
@@ -192,22 +161,22 @@ const CastAndCrewCard = () => {
                           : FALLBACK_AVATAR
                       }
                       alt={actor.name}
-                      className="h-24 w-24 rounded-full border border-gray-600 object-cover shadow-md sm:h-28 sm:w-28"
+                      className="h-20 w-20 rounded-full border-2 border-white/10 object-cover shadow-md sm:h-24 sm:w-24"
                       loading="lazy"
                     />
-                    <span className="mt-2 block w-full truncate text-center text-xs font-semibold text-white">
+                    <span className="mt-2 block w-full truncate text-xs font-semibold text-white/85">
                       {actor.name}
                     </span>
-                    <span className="block w-full truncate text-center text-xs text-gray-300">
+                    <span className="block w-full truncate text-[11px] text-white/40">
                       {actor.character}
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-white/50">
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-8 text-sm text-white/50">
                 Cast information is not available.
-              </p>
+              </div>
             )}
           </div>
         </div>
@@ -215,36 +184,39 @@ const CastAndCrewCard = () => {
 
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-black/70"
+          className="fixed inset-0 z-50 flex items-end bg-black/70 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Full cast and crew"
-          onClick={toggleDrawer}
+          onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="max-h-[90vh] w-full animate-slide-up overflow-y-auto rounded-t-3xl bg-color-bg px-4 py-6 sm:px-6 sm:py-8"
+            className="max-h-[90vh] w-full overflow-y-auto rounded-t-3xl border-t border-white/10 bg-color-bg px-4 py-6 sm:px-6 sm:py-8"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mb-6 flex items-center justify-between">
-              <h4 className="text-lg font-semibold text-white">
-                Full Cast &amp; Crew
-              </h4>
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-color-primary/70">
+                  Full cast &amp; crew
+                </p>
+                <h4 className="mt-1 text-lg font-semibold text-white">
+                  {list.original_title || list.title}
+                </h4>
+              </div>
               <button
                 type="button"
-                onClick={toggleDrawer}
+                onClick={() => setDrawerOpen(false)}
                 aria-label="Close cast drawer"
-                className="text-2xl font-bold text-gray-400 transition hover:text-white"
+                autoFocus
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white/70 transition duration-200 hover:border-white/25 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-color-primary"
               >
-                &times;
+                <IoClose size={20} />
               </button>
             </div>
 
             <ul className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
               {cast.map((actor, index) => (
-                <li
-                  key={`${actor.id}-${index}`}
-                  className="flex flex-col items-center text-center"
-                >
+                <li key={`${actor.id}-${index}`} className="flex flex-col items-center text-center">
                   <img
                     src={
                       actor.profile_path
@@ -252,15 +224,11 @@ const CastAndCrewCard = () => {
                         : FALLBACK_AVATAR
                     }
                     alt={actor.name}
-                    className="mb-2 h-20 w-20 rounded-full border border-gray-700 object-cover shadow-md sm:h-24 sm:w-24"
+                    className="mb-2 h-20 w-20 rounded-full border border-white/10 object-cover shadow-md sm:h-24 sm:w-24"
                     loading="lazy"
                   />
-                  <p className="w-full truncate text-sm font-semibold text-white">
-                    {actor.name}
-                  </p>
-                  <p className="w-full truncate text-xs text-gray-400">
-                    {actor.character}
-                  </p>
+                  <p className="w-full truncate text-sm font-semibold text-white">{actor.name}</p>
+                  <p className="w-full truncate text-xs text-white/45">{actor.character}</p>
                 </li>
               ))}
             </ul>
